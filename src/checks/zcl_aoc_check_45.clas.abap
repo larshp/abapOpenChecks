@@ -85,6 +85,7 @@ CLASS zcl_aoc_check_45 IMPLEMENTATION.
           AND NOT <ls_statement>-str CP '* TYPE (*'
           AND NOT <ls_statement>-str CP '* EXCEPTIONS *'
           AND NOT <ls_statement>-str CP '* AREA HANDLE *'
+          AND NOT <ls_statement>-str CP '* FOR TESTING*'
           AND mv_new = abap_true
           AND support_740sp02( ) = abap_true.
         lv_code = '002'.

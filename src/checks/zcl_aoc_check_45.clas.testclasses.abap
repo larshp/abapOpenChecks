@@ -24,6 +24,7 @@ CLASS ltcl_test DEFINITION FOR TESTING
       test002_04 FOR TESTING,
       test002_05 FOR TESTING,
       test002_06 FOR TESTING,
+      test002_07 FOR TESTING,
       test003_01 FOR TESTING,
       test003_02 FOR TESTING,
       test003_03 FOR TESTING,
@@ -167,6 +168,20 @@ CLASS ltcl_test IMPLEMENTATION.
     ENDIF.
 
     _code 'CREATE OBJECT lo_new AREA HANDLE lo_handle.'.
+
+    ms_result = zcl_aoc_unit_test=>check( mt_code ).
+
+    cl_abap_unit_assert=>assert_initial( ms_result-code ).
+
+  ENDMETHOD.
+
+  METHOD test002_07.
+
+    IF mo_check->support_740sp02( ) = abap_false.
+      RETURN.
+    ENDIF.
+
+    _code 'CREATE OBJECT class_under_test FOR TESTING.'.
 
     ms_result = zcl_aoc_unit_test=>check( mt_code ).
 
